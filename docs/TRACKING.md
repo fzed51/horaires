@@ -40,12 +40,12 @@ tableur, sans reprise d'historique.
 
 ## À faire
 
-- [ ] Vérifier le nouveau design dans l'application connectée
+- [x] Vérifier le nouveau design dans l'application connectée
 - [ ] Saisir le template « normal » dans l'application
 - [ ] Vérifier l'enregistrement d'un jour et d'un créneau supplémentaire
-- [ ] Créer le dépôt GitHub et faire le premier commit
-- [ ] Régler GitHub Pages sur « GitHub Actions » et autoriser les tags `v*` sur l'environnement `github-pages`
-- [ ] Pousser `main`, puis un tag de version
+- [x] Créer le dépôt GitHub et faire le premier commit
+- [x] Régler GitHub Pages sur « GitHub Actions » et autoriser les tags `v*` sur l'environnement `github-pages`
+- [x] Pousser `main`, puis un tag de version
 - [ ] Essayer l'application en ligne sur Mac et téléphone
 - [ ] Saisir le solde initial à la fin de 2026
 
