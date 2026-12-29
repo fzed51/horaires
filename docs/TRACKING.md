@@ -39,6 +39,7 @@ tableur, sans reprise d'historique.
 - [x] `src/` rangé en `components/`, `pages/`, `context/`, `tools/`
 - [x] Écran dédié aux templates (`#templates`)
 - [x] Écran dédié au solde initial et à l’export (`#solde`)
+- [x] Tests unitaires des calculs, de l’export et de l’interface (Vitest)
 
 ## À faire
 
