@@ -1,4 +1,4 @@
-import type { Day, Kind } from '../tools/time.ts'
+import { dayMinutes, formatMinutes, type Day, type Kind } from '../tools/time.ts'
 import { DayRow } from './DayRow.tsx'
 
 const dayNames = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi']
@@ -23,6 +23,9 @@ export function TemplateEditor({ kind, week, onChange }: Props) {
           onChange={(next) => onChange(week.with(index, next))}
         />
       ))}
+      <p className="total">
+        Total {formatMinutes(week.reduce((sum, day) => sum + dayMinutes(day), 0))}
+      </p>
     </section>
   )
 }

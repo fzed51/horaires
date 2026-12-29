@@ -132,7 +132,8 @@ bandeau, à droite, un lien à l'apparence d'un bouton secondaire passe de l'un 
 l'autre (« Templates », « ← Quinzaine »), à côté de « Se déconnecter ».
 
 L'écran des templates montre « Template normal » puis « Template vacances »,
-chacun avec un titre comme celui d'une semaine et cinq cartes de jour.
+chacun avec un titre comme celui d'une semaine, cinq cartes de jour puis le total
+de la semaine.
 
 ## Mise en page adaptative
 
