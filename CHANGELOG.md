@@ -8,6 +8,8 @@ Numérotation [SemVer](https://semver.org/lang/fr/). Voir
 
 ## [Non publié]
 
+## [1.1.0] - 2026-12-29
+
 ### Ajouté
 
 - Un jour saisi à la main n’est plus remplacé par l’application d’un template.
