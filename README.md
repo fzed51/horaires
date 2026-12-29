@@ -9,6 +9,8 @@ npm install
 npm run dev
 ```
 
+L'apparence et le logo sont décrits dans [`DESIGN.md`](DESIGN.md).
+
 ## Déploiement
 
 Chaque push sur `main` déploie l'application sur GitHub Pages

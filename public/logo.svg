@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Horaires">
+  <circle cx="16" cy="5" r="3.2" fill="none" stroke="#d8bd8a" stroke-width="2.2"/>
+  <rect x="13" y="6.5" width="6" height="3.5" rx="1" fill="#d8bd8a"/>
+  <circle cx="16" cy="20" r="10.5" fill="#f4ecd8" stroke="#d8bd8a" stroke-width="3"/>
+  <circle cx="16" cy="20" r="12" fill="none" stroke="#6e5630" stroke-width="1"/>
+  <path d="M16 13.5V20h5" fill="none" stroke="#2f5d46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

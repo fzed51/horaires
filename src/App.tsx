@@ -8,15 +8,17 @@ export default function App() {
   const { user } = useAuth()
 
   return (
-    <main>
+    <>
       <Header />
-      {user ? (
-        <StoreProvider key={user.uid} uid={user.uid}>
-          <PlannerPage />
-        </StoreProvider>
-      ) : (
-        <LoginPage />
-      )}
-    </main>
+      <main>
+        {user ? (
+          <StoreProvider key={user.uid} uid={user.uid}>
+            <PlannerPage />
+          </StoreProvider>
+        ) : (
+          <LoginPage />
+        )}
+      </main>
+    </>
   )
 }

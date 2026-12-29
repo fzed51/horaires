@@ -35,7 +35,7 @@ export function RangeForm({ templates, save }: Props) {
           <option value="vacances">vacances</option>
           <option value="normal">normal</option>
         </select>
-        <button disabled={!range.from || !range.to || range.to < range.from} onClick={applyRange}>
+        <button className="main" disabled={!range.from || !range.to || range.to < range.from} onClick={applyRange}>
           Appliquer
         </button>
       </div>

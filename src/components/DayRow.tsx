@@ -29,7 +29,7 @@ export function DayRow({ label, day, onChange }: Props) {
         </label>
       ))}
       {remove && (
-        <button type="button" aria-label={`Supprimer : ${title} du ${label}`} onClick={remove}>
+        <button type="button" className="quiet danger" aria-label={`Supprimer : ${title} du ${label}`} onClick={remove}>
           ✕
         </button>
       )}
@@ -51,6 +51,7 @@ export function DayRow({ label, day, onChange }: Props) {
       )}
       <button
         type="button"
+        className="quiet add"
         onClick={() => onChange({ ...day, extra: [...extra, { start: '', end: '', pause: '' }] })}
       >
         + créneau

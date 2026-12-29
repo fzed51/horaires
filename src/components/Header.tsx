@@ -5,7 +5,10 @@ export function Header() {
 
   return (
     <header>
-      <h1>Horaires</h1>
+      <h1>
+        <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" />
+        Horaires
+      </h1>
       {user && <button onClick={signOut}>Se déconnecter</button>}
     </header>
   )

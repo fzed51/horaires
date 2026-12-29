@@ -9,34 +9,63 @@ Référence à suivre pour tout écran ou composant de l'application.
 3. **Utilisable au téléphone.** Aucune barre de défilement horizontale à 360 px.
 4. **Sobre.** La couleur sert à informer, pas à décorer.
 
+## Ambiance
+
+Un bureau chic et feutré : chêne moyen, vert bouteille, lumière douce. En thème
+sombre, le même bureau le soir, éclairé par une lampe.
+
+## Logo
+
+Une montre à gousset en laiton, cadran ivoire, aiguilles vertes.
+
+| Fichier | Usage |
+|---|---|
+| `public/logo.svg` | montre simplifiée, dans la plaque verte du bandeau |
+| `public/favicon.svg` | onglet du navigateur, sur une tuile verte |
+| `public/apple-touch-icon.png`, `icone-app-*.png` | écran d'accueil du téléphone |
+
+- Laiton : `#c49a56`. Laiton ombré : `#5c4320`. Ces deux couleurs sont
+  réservées au logo.
+- La montre complète, avec sa chaîne, s'emploie à partir de 64 px. En dessous,
+  la montre simplifiée.
+- Ne pas poser la montre directement sur le chêne : elle s'y perd.
+
 ## Couleurs
 
-Le thème suit le réglage du système. Les composants utilisent uniquement ces
-variables, jamais une valeur en dur.
+Le thème suit le réglage du système. Les composants utilisent uniquement les
+variables de `src/index.css`, jamais une valeur en dur.
 
 | Variable | Rôle | Clair | Sombre |
 |---|---|---|---|
-| `--color-bg` | fond de page | `#f7f8fa` | `#121417` |
-| `--color-surface` | cartes, champs | `#ffffff` | `#1c1f24` |
-| `--color-border` | séparateurs décoratifs | `#d9dde3` | `#30353d` |
-| `--color-border-strong` | contour des champs et boutons | `#7a828e` | `#6b737f` |
-| `--color-text` | texte | `#1a1d21` | `#eceef1` |
-| `--color-text-muted` | libellés, texte secondaire | `#59616c` | `#a3abb6` |
-| `--color-primary` | action principale, focus | `#1d5fd1` | `#7aaaff` |
-| `--color-on-primary` | texte sur la couleur principale | `#ffffff` | `#0b1a33` |
-| `--color-holiday` | repère « vacances » | `#9a5800` | `#f0a94a` |
-| `--color-holiday-bg` | fond « vacances » | `#fff3e0` | `#33270f` |
-| `--color-positive` | écart positif | `#1b7a3d` | `#5ccf84` |
-| `--color-negative` | écart négatif, erreur, suppression | `#b3261e` | `#ff8a80` |
+| `--color-bg` | fond de page | `#f3eee4` | `#161b17` |
+| `--color-surface` | cartes, champs | `#fdfaf3` | `#20261f` |
+| `--color-border` | séparateurs décoratifs | `#ded3c0` | `#383b2f` |
+| `--color-border-strong` | contour des champs et boutons | `#8a7258` | `#8a7b60` |
+| `--color-text` | texte | `#27231d` | `#ede6d8` |
+| `--color-text-muted` | libellés, texte secondaire | `#665c4f` | `#b3aa98` |
+| `--color-primary` | action principale, focus, créneaux | `#2f5d46` | `#8fbf9f` |
+| `--color-on-primary` | texte sur la couleur principale | `#fbf7ee` | `#12231a` |
+| `--color-wood` | bandeau en chêne | `#a97c50` | `#8a6440` |
+| `--color-holiday` | repère « vacances » | `#3f5873` | `#9db8d4` |
+| `--color-holiday-bg` | fond « vacances » | `#e8edf0` | `#1f2a33` |
+| `--color-positive` | écart positif | `#2b6b45` | `#94cfa6` |
+| `--color-negative` | écart négatif, erreur, suppression | `#9c3b2e` | `#e99a8c` |
 
-- L'orange est réservé aux vacances.
-- Vert et rouge sont réservés aux écarts, aux erreurs et à la suppression.
+- Le bleu encre est réservé aux vacances.
 - Une couleur ne porte jamais seule une information : un écart garde son signe
   (`+0:45`, `-2:00`), une semaine de vacances garde son libellé.
 
+## Lumière
+
+- Thème clair : un halo chaud en haut de page.
+- Thème sombre : un halo de lampe de bureau et un vignettage, fixés à l'écran.
+  Ils ne bloquent pas les clics.
+- Sous 640px, le vignettage est plus léger : le contenu touche les bords.
+
 ## Typographie
 
-- Police du système : `system-ui, sans-serif`. Aucune police à télécharger.
+- Texte : `system-ui, sans-serif`. Titres et solde : police à empattements du
+  système (`--font-title`). Aucune police à télécharger.
 - Les durées et les heures utilisent `font-variant-numeric: tabular-nums`.
 
 | Variable | Taille | Usage |
@@ -61,7 +90,7 @@ Deux graisses : 400 et 600.
 | `--space-8` | 2rem |
 
 - Rayon : `--radius-s` 6px (champs, boutons), `--radius-m` 10px (cartes).
-- Pas d'ombre : une bordure de 1px sépare les éléments.
+- Cartes : bordure de 1px et ombre légère (`--shadow-card`).
 - Largeur maximale de la page : 60rem.
 
 ## Composants
@@ -69,7 +98,7 @@ Deux graisses : 400 et 600.
 ### Bouton
 
 - **Principal** : fond `--color-primary`. Un seul par zone (« Se connecter »,
-  « Appliquer »).
+  « Aujourd’hui », « Appliquer »).
 - **Secondaire** : fond `--color-surface`, bordure `--color-border-strong`.
 - **Discret** : sans bordure (« + créneau », « ✕ »). Le « ✕ » est en
   `--color-negative` et porte un `aria-label`.

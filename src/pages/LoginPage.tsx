@@ -6,7 +6,7 @@ export function LoginPage() {
   return (
     <>
       {error && <p role="alert">{error}</p>}
-      {user === null && <button onClick={signIn}>Se connecter avec Google</button>}
+      {user === null && <button className="main" onClick={signIn}>Se connecter avec Google</button>}
     </>
   )
 }

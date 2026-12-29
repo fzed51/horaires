@@ -18,7 +18,7 @@ tableur, sans reprise d'historique.
 | Dépôt | `fzed51/horaires`, public |
 | Référence | 37 h par semaine |
 | Templates | « normal » et « vacances », choisis par semaine ou par période |
-| Apparence | voir [`DESIGN.md`](../DESIGN.md) |
+| Apparence | « bureau feutré », logo montre à gousset : voir [`DESIGN.md`](../DESIGN.md) |
 
 ## Fait
 
@@ -33,12 +33,13 @@ tableur, sans reprise d'historique.
 - [x] Export CSV
 - [x] Workflow de déploiement
 - [x] `DESIGN.md`
+- [x] Identité visuelle : montre à gousset (logo, favicon, icônes)
+- [x] Design « bureau feutré » appliqué (chêne, vert, lampe le soir)
 - [x] `src/` rangé en `components/`, `pages/`, `context/`, `tools/`
 
 ## À faire
 
-- [ ] Relire `DESIGN.md`
-- [ ] Appliquer le design system à l'application
+- [ ] Vérifier le nouveau design dans l'application connectée
 - [ ] Saisir le template « normal » dans l'application
 - [ ] Vérifier l'enregistrement d'un jour et d'un créneau supplémentaire
 - [ ] Créer le dépôt GitHub et faire le premier commit

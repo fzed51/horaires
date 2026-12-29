@@ -5,7 +5,7 @@ import { RangeForm } from '../components/RangeForm.tsx'
 import { TemplateEditor } from '../components/TemplateEditor.tsx'
 import { WeekSection } from '../components/WeekSection.tsx'
 import { useStoreContext } from '../context/storeContext.ts'
-import { addDays, balanceAt, formatMinutes, fortnightOf } from '../tools/time.ts'
+import { addDays, balanceAt, deltaClass, formatDelta, fortnightOf } from '../tools/time.ts'
 
 export function PlannerPage() {
   const { today, settings, days, error, save, saveSettings } = useStoreContext()
@@ -15,14 +15,15 @@ export function PlannerPage() {
   if (!settings || !days) return <p>Chargement…</p>
 
   const { templates, initialBalance } = settings
+  const balance = balanceAt(fortnight, initialBalance, days, templates)
 
   return (
     <>
       <FortnightNav fortnight={fortnight} today={today} onChange={setFortnight} />
 
       <p className="balance">
-        Solde à la fin de la quinzaine :{' '}
-        <strong>{formatMinutes(balanceAt(fortnight, initialBalance, days, templates))}</strong>
+        <span>Solde à la fin de la quinzaine</span>
+        <strong className={deltaClass(balance)}>{formatDelta(balance)}</strong>
       </p>
 
       {[fortnight, addDays(fortnight, 7)].map((monday) => (

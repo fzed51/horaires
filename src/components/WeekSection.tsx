@@ -1,5 +1,5 @@
 import {
-  addDays, dateLabel, dayAt, formatMinutes, isoWeek, WEEK_TARGET, weekday, weekMinutes, workdays,
+  addDays, dateLabel, dayAt, deltaClass, formatDelta, formatMinutes, isoWeek, WEEK_TARGET, weekday, weekMinutes, workdays,
   type Days, type Kind, type Templates,
 } from '../tools/time.ts'
 import { DayRow } from './DayRow.tsx'
@@ -45,7 +45,8 @@ export function WeekSection({ monday, days, templates, save }: Props) {
         />
       ))}
       <p className="total">
-        Total {formatMinutes(total)} · écart {formatMinutes(total - WEEK_TARGET)}
+        Total {formatMinutes(total)} · écart{' '}
+        <b className={deltaClass(total - WEEK_TARGET)}>{formatDelta(total - WEEK_TARGET)}</b>
       </p>
     </section>
   )

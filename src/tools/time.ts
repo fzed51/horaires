@@ -25,6 +25,14 @@ export function formatMinutes(minutes: number): string {
   return `${sign}${Math.floor(abs / 60)}:${String(abs % 60).padStart(2, '0')}`
 }
 
+/** Écart avec son signe : « +0:45 », « -2:00 », « 0:00 ». */
+export const formatDelta = (minutes: number) =>
+  `${minutes > 0 ? '+' : ''}${formatMinutes(minutes)}`
+
+/** Classe CSS selon le signe d'un écart. */
+export const deltaClass = (minutes: number) =>
+  minutes > 0 ? 'positive' : minutes < 0 ? 'negative' : ''
+
 export function halfMinutes({ start, end, pause }: Half): number {
   const from = toMinutes(start)
   const to = toMinutes(end)
