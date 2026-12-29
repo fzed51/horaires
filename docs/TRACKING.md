@@ -38,6 +38,7 @@ tableur, sans reprise d'historique.
 - [x] Design « bureau feutré » appliqué (chêne, vert, lampe le soir)
 - [x] `src/` rangé en `components/`, `pages/`, `context/`, `tools/`
 - [x] Écran dédié aux templates (`#templates`)
+- [x] Écran dédié au solde initial et à l’export (`#solde`)
 
 ## À faire
 

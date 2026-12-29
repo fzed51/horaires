@@ -1,6 +1,8 @@
 import { useAuth } from '../context/authContext.ts'
 
-export function Header({ onTemplates }: { onTemplates: boolean }) {
+export type Screen = '' | '#templates' | '#solde'
+
+export function Header({ screen }: { screen: Screen }) {
   const { user, signOut } = useAuth()
 
   return (
@@ -11,9 +13,14 @@ export function Header({ onTemplates }: { onTemplates: boolean }) {
       </h1>
       {user && (
         <div className="actions">
-          <a className="button" href={onTemplates ? '#' : '#templates'}>
-            {onTemplates ? '← Quinzaine' : 'Templates'}
-          </a>
+          {screen ? (
+            <a className="button" href="#">← Quinzaine</a>
+          ) : (
+            <>
+              <a className="button" href="#templates">Templates</a>
+              <a className="button" href="#solde">Solde et export</a>
+            </>
+          )}
           <button onClick={signOut}>Se déconnecter</button>
         </div>
       )}

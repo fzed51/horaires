@@ -127,9 +127,13 @@ gauche de 3px en `--color-holiday`.
 
 ### Bandeau et écrans
 
-Deux écrans : la quinzaine et les templates (adresse `#templates`). Dans le
-bandeau, à droite, un lien à l'apparence d'un bouton secondaire passe de l'un à
-l'autre (« Templates », « ← Quinzaine »), à côté de « Se déconnecter ».
+Trois écrans : la quinzaine, les templates (adresse `#templates`) et le solde
+initial avec l'export (adresse `#solde`). Dans le bandeau, à droite, des liens à
+l'apparence d'un bouton secondaire, à côté de « Se déconnecter » : « Templates »
+et « Solde et export » sur la quinzaine, « ← Quinzaine » sur les autres écrans.
+
+L'écran du solde montre un titre comme celui d'une semaine, puis le champ du
+solde initial et le bouton d'export.
 
 L'écran des templates montre « Template normal » puis « Template vacances »,
 chacun avec un titre comme celui d'une semaine, cinq cartes de jour puis le total

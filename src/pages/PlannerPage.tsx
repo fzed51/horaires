@@ -1,4 +1,3 @@
-import { BalanceExport } from '../components/BalanceExport.tsx'
 import { FortnightNav } from '../components/FortnightNav.tsx'
 import { RangeForm } from '../components/RangeForm.tsx'
 import { WeekSection } from '../components/WeekSection.tsx'
@@ -11,7 +10,7 @@ type Props = {
 }
 
 export function PlannerPage({ fortnight, onFortnightChange }: Props) {
-  const { today, settings, days, error, save, saveSettings } = useStoreContext()
+  const { today, settings, days, error, save } = useStoreContext()
 
   if (error) return <p role="alert">Erreur : {error}</p>
   if (!settings || !days) return <p>Chargement…</p>
@@ -33,8 +32,6 @@ export function PlannerPage({ fortnight, onFortnightChange }: Props) {
       ))}
 
       <RangeForm templates={templates} save={save} />
-
-      <BalanceExport today={today} settings={settings} days={days} saveSettings={saveSettings} />
     </>
   )
 }

@@ -11,6 +11,7 @@ Numérotation [SemVer](https://semver.org/lang/fr/). Voir
 ### Modifié
 
 - Les templates « normal » et « vacances » ont leur propre écran, ouvert depuis le bandeau.
+- Le solde initial et l’export CSV ont leur propre écran, ouvert depuis le bandeau.
 
 ## [1.0.0] - 2026-12-29
 

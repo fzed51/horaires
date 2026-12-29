@@ -1,20 +1,20 @@
-import type { Settings } from '../context/storeContext.ts'
+import { useStoreContext } from '../context/storeContext.ts'
 import { download, toCsv } from '../tools/export.ts'
-import { dateLabel, formatMinutes, START, toMinutes, type Days } from '../tools/time.ts'
+import { dateLabel, formatMinutes, START, toMinutes } from '../tools/time.ts'
 
-type Props = {
-  today: string
-  settings: Settings
-  days: Days
-  saveSettings: (next: Settings) => void
-}
+export function BalancePage() {
+  const { today, settings, days, error, saveSettings } = useStoreContext()
 
-export function BalanceExport({ today, settings, days, saveSettings }: Props) {
+  if (error) return <p role="alert">Erreur : {error}</p>
+  if (!settings || !days) return <p>Chargement…</p>
+
   const { initialBalance } = settings
 
   return (
-    <details>
-      <summary>Solde initial et export</summary>
+    <section>
+      <div className="week-title">
+        <h2>Solde initial et export</h2>
+      </div>
       <div className="form">
         <label>
           Solde au {dateLabel(START)} (h:mm)
@@ -32,6 +32,6 @@ export function BalanceExport({ today, settings, days, saveSettings }: Props) {
           Exporter en CSV
         </button>
       </div>
-    </details>
+    </section>
   )
 }

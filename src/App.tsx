@@ -1,8 +1,9 @@
 import { useState, useSyncExternalStore } from 'react'
-import { Header } from './components/Header.tsx'
+import { Header, type Screen } from './components/Header.tsx'
 import { useAuth } from './context/authContext.ts'
 import { useStoreContext } from './context/storeContext.ts'
 import { StoreProvider } from './context/StoreContext.tsx'
+import { BalancePage } from './pages/BalancePage.tsx'
 import { LoginPage } from './pages/LoginPage.tsx'
 import { PlannerPage } from './pages/PlannerPage.tsx'
 import { TemplatesPage } from './pages/TemplatesPage.tsx'
@@ -14,26 +15,29 @@ const subscribeHash = (onChange: () => void) => {
   return () => window.removeEventListener('hashchange', onChange)
 }
 
-// La quinzaine affichée est gardée ici pour la retrouver au retour des templates.
-function Screens({ onTemplates }: { onTemplates: boolean }) {
+// La quinzaine affichée est gardée ici pour la retrouver au retour des autres écrans.
+function Screens({ screen }: { screen: Screen }) {
   const { today } = useStoreContext()
   const [fortnight, setFortnight] = useState(() => fortnightOf(today))
 
-  if (onTemplates) return <TemplatesPage />
+  if (screen === '#templates') return <TemplatesPage />
+  if (screen === '#solde') return <BalancePage />
   return <PlannerPage fortnight={fortnight} onFortnightChange={setFortnight} />
 }
 
 export default function App() {
   const { user } = useAuth()
-  const onTemplates = useSyncExternalStore(subscribeHash, () => location.hash === '#templates')
+  const screen = useSyncExternalStore(subscribeHash, (): Screen =>
+    location.hash === '#templates' || location.hash === '#solde' ? location.hash : '',
+  )
 
   return (
     <>
-      <Header onTemplates={onTemplates} />
+      <Header screen={screen} />
       <main>
         {user ? (
           <StoreProvider key={user.uid} uid={user.uid}>
-            <Screens onTemplates={onTemplates} />
+            <Screens screen={screen} />
           </StoreProvider>
         ) : (
           <LoginPage />
