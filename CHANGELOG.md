@@ -8,6 +8,11 @@ Numérotation [SemVer](https://semver.org/lang/fr/). Voir
 
 ## [Non publié]
 
+### Ajouté
+
+- Un jour saisi à la main n’est plus remplacé par l’application d’un template.
+- Un bouton « ↺ » remet ce jour sur le template de la semaine, après confirmation.
+
 ### Modifié
 
 - Les templates « normal » et « vacances » ont leur propre écran, ouvert depuis le bandeau.

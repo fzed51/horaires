@@ -2,7 +2,7 @@
 
 export type Half = { start: string; end: string; pause: string }
 export type Kind = 'normal' | 'vacances'
-export type Day = { am: Half; pm: Half; extra?: Half[]; kind: Kind }
+export type Day = { am: Half; pm: Half; extra?: Half[]; kind: Kind; updated?: boolean }
 export type Templates = Record<Kind, Day[]>
 export type Days = Record<string, Day>
 
@@ -79,6 +79,20 @@ export function workdays(from: string, to: string): string[] {
 /** Un jour non enregistré reprend le template normal. */
 export const dayAt = (date: string, days: Days, templates: Templates): Day =>
   days[date] ?? templates.normal[weekday(date)]
+
+/** Jours à écrire pour appliquer un template : les jours modifiés à la main sont conservés. */
+export const applyTemplate = (dates: string[], kind: Kind, days: Days, templates: Templates): Days =>
+  Object.fromEntries(
+    dates.filter((d) => !days[d]?.updated).map((d) => [d, templates[kind][weekday(d)]]),
+  )
+
+/** Template suivi par une semaine, d'après ses jours non modifiés s'il en reste. */
+export function weekKind(dates: string[], days: Days, templates: Templates): Kind | 'mixte' {
+  const all = dates.map((d) => dayAt(d, days, templates))
+  const untouched = all.filter((day) => !day.updated)
+  const kinds = new Set((untouched.length ? untouched : all).map((day) => day.kind))
+  return kinds.size === 1 ? [...kinds][0] : 'mixte'
+}
 
 export const weekMinutes = (monday: string, days: Days, templates: Templates) =>
   workdays(monday, addDays(monday, 4)).reduce(

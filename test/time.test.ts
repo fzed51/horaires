@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { defaultTemplates as t } from '../src/tools/defaults.ts'
 import {
-  balanceAt, dayMinutes, formatMinutes, fortnightOf, halfMinutes, isoWeek, toMinutes, weekMinutes, workdays,
+  applyTemplate, balanceAt, dayMinutes, formatMinutes, fortnightOf, halfMinutes, isoWeek, toMinutes, weekKind, weekMinutes, workdays,
 } from '../src/tools/time.ts'
 
 test('durées signées', () => {
@@ -38,4 +38,13 @@ test('solde cumulé', () => {
 test('un créneau supplémentaire s’ajoute au total du jour', () => {
   const day = { ...t.normal[0], extra: [{ start: '20:00', end: '21:00', pause: '' }] }
   assert.equal(dayMinutes(day), dayMinutes(t.normal[0]) + 60)
+})
+
+test('appliquer un template conserve les jours modifiés', () => {
+  const dates = workdays('2027-01-04', '2027-01-08')
+  const days = { '2027-01-05': { ...t.normal[1], updated: true } }
+  const applied = applyTemplate(dates, 'vacances', days, t)
+  assert.equal(Object.keys(applied).length, 4)
+  assert.equal('2027-01-05' in applied, false)
+  assert.equal(weekKind(dates, { ...days, ...applied }, t), 'vacances')
 })

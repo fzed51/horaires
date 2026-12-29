@@ -1,19 +1,26 @@
 import { useState } from 'react'
-import { START, weekday, workdays, type Days, type Kind, type Templates } from '../tools/time.ts'
+import { applyTemplate, START, workdays, type Days, type Kind, type Templates } from '../tools/time.ts'
 
 type Props = {
+  days: Days
   templates: Templates
   save: (next: Days) => void
 }
 
-export function RangeForm({ templates, save }: Props) {
+export function RangeForm({ days, templates, save }: Props) {
   const [range, setRange] = useState({ from: '', to: '', kind: 'vacances' as Kind })
   const [message, setMessage] = useState('')
 
   const applyRange = () => {
     const dates = workdays(range.from, range.to)
-    save(Object.fromEntries(dates.map((d) => [d, templates[range.kind][weekday(d)]])))
-    setMessage(`${dates.length} jour(s) remplacé(s) par le template ${range.kind}.`)
+    const next = applyTemplate(dates, range.kind, days, templates)
+    save(next)
+    const replaced = Object.keys(next).length
+    const kept = dates.length - replaced
+    setMessage(
+      `${replaced} jour(s) remplacé(s) par le template ${range.kind}.` +
+        (kept ? ` ${kept} jour(s) modifié(s) conservé(s).` : ''),
+    )
   }
 
   return (

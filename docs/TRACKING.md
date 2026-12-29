@@ -55,8 +55,9 @@ tableur, sans reprise d'historique.
 
 - Les jours sont figés jusqu'à la fin de la quinzaine en cours : modifier un
   template ne change pas le passé.
-- Appliquer un template à une semaine ou à une période remplace les saisies
-  manuelles et les créneaux supplémentaires.
+- Un jour modifié à la main (`updated`) n’est pas remplacé quand on applique un
+  template à une semaine ou à une période. Le bouton « ↺ » le remet sur le
+  template de la semaine, et supprime ses créneaux supplémentaires.
 - L'offre Spark ne sauvegarde pas la base : l'export CSV sert de copie. Il n'y a
   pas d'import.
 - Aucune donnée personnelle (horaires, solde) ne doit entrer dans le dépôt.

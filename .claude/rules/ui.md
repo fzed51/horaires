@@ -12,3 +12,5 @@ paths:
   <!-- Le thème suit le réglage du système. DESIGN.md, 2026-12-29 -->
 - Aucune barre de défilement horizontale à 360 px.
   <!-- Usage au téléphone. DESIGN.md, 2026-12-29 -->
+- Pour confirmer, utiliser `ConfirmDialog`, jamais `confirm()`, `alert()` ni `prompt()`.
+  <!-- Demande de l’utilisateur. 2026-12-29 -->

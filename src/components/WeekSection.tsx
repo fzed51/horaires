@@ -1,5 +1,5 @@
 import {
-  addDays, dateLabel, dayAt, deltaClass, formatDelta, formatMinutes, isoWeek, WEEK_TARGET, weekday, weekMinutes, workdays,
+  addDays, applyTemplate, dateLabel, dayAt, deltaClass, formatDelta, formatMinutes, isoWeek, WEEK_TARGET, weekday, weekKind, weekMinutes, workdays,
   type Days, type Kind, type Templates,
 } from '../tools/time.ts'
 import { DayRow } from './DayRow.tsx'
@@ -14,8 +14,7 @@ type Props = {
 export function WeekSection({ monday, days, templates, save }: Props) {
   const total = weekMinutes(monday, days, templates)
   const dates = workdays(monday, addDays(monday, 4))
-  const kinds = new Set(dates.map((d) => dayAt(d, days, templates).kind))
-  const weekKind = kinds.size === 1 ? [...kinds][0] : 'mixte'
+  const current = weekKind(dates, days, templates)
 
   return (
     <section>
@@ -25,25 +24,28 @@ export function WeekSection({ monday, days, templates, save }: Props) {
         </h2>
         <select
           aria-label={`Type de la semaine ${isoWeek(monday)}`}
-          value={weekKind}
-          onChange={(e) => {
-            const kind = e.target.value as Kind
-            save(Object.fromEntries(dates.map((d) => [d, templates[kind][weekday(d)]])))
-          }}
+          value={current}
+          onChange={(e) => save(applyTemplate(dates, e.target.value as Kind, days, templates))}
         >
-          {weekKind === 'mixte' && <option value="mixte" disabled>mixte</option>}
+          {current === 'mixte' && <option value="mixte" disabled>mixte</option>}
           <option value="normal">normal</option>
           <option value="vacances">vacances</option>
         </select>
       </div>
-      {dates.map((date) => (
-        <DayRow
-          key={date}
-          label={dateLabel(date)}
-          day={dayAt(date, days, templates)}
-          onChange={(day) => save({ [date]: day })}
-        />
-      ))}
+      {dates.map((date) => {
+        const day = dayAt(date, days, templates)
+        // Semaine mixte : le jour revient au template de son propre type.
+        const kind = current === 'mixte' ? day.kind : current
+        return (
+          <DayRow
+            key={date}
+            label={dateLabel(date)}
+            day={day}
+            onChange={(next) => save({ [date]: { ...next, updated: true } })}
+            onReset={day.updated ? () => save({ [date]: templates[kind][weekday(date)] }) : undefined}
+          />
+        )
+      })}
       <p className="total">
         Total {formatMinutes(total)} · écart{' '}
         <b className={deltaClass(total - WEEK_TARGET)}>{formatDelta(total - WEEK_TARGET)}</b>

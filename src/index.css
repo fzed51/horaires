@@ -25,6 +25,7 @@
   --color-negative: #9c3b2e;
   --color-glow: #fff4d6;
   --color-shadow: #3b2a1412;
+  --color-backdrop: #0006;
 
   --font-title: 'Iowan Old Style', Palatino, Georgia, serif;
   --font-xs: .75rem;
@@ -173,9 +174,23 @@ nav { justify-content: center; }
 .day { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center;
   padding: var(--space-2) var(--space-3); margin-bottom: var(--space-2); }
 .day.vacances { background: var(--color-holiday-bg); border-left: 3px solid var(--color-holiday); }
-.day-title { width: 8.25rem; font-weight: 600; }
+.day-title { display: flex; flex-direction: column; align-items: flex-start; width: 8.25rem; }
+.reset { padding-block: 0; }
+.hidden { visibility: hidden; }
 .day label input { width: 6rem; padding-inline: var(--space-1); }
 details { margin-top: var(--space-4); padding: var(--space-3) var(--space-4); }
+
+dialog {
+  max-width: min(24rem, calc(100% - 2 * var(--space-4)));
+  padding: var(--space-4) var(--space-6);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-card);
+}
+dialog::backdrop { background: var(--color-backdrop); }
+dialog .actions { justify-content: flex-end; }
 
 fieldset { display: flex; gap: var(--space-1); min-width: 0; margin: 0; padding: 0; border: 0; }
 legend { padding: 0; font-size: var(--font-xs); font-weight: 600; color: var(--color-primary); }
@@ -191,7 +206,9 @@ output { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums
   }
   button, input, select, summary, a.button { min-height: 44px; }
   summary { display: list-item; align-content: center; }
-  .day-title { flex: 1; width: auto; }
+  .day-title { flex: 1; flex-direction: row; align-items: center; gap: var(--space-2); width: auto; }
+  /* Zone tactile de 44px sans agrandir la ligne du nom. */
+  .reset { margin-block: calc(-1 * var(--space-3)); }
   output { order: 1; }
   .day fieldset { order: 2; width: 100%; align-items: end; }
   .day fieldset label { flex: 1; }

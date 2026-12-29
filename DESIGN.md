@@ -50,6 +50,7 @@ variables de `src/index.css`, jamais une valeur en dur.
 | `--color-holiday-bg` | fond « vacances » | `#e8edf0` | `#1f2a33` |
 | `--color-positive` | écart positif | `#2b6b45` | `#94cfa6` |
 | `--color-negative` | écart négatif, erreur, suppression | `#9c3b2e` | `#e99a8c` |
+| `--color-backdrop` | fond derrière une fenêtre | `#0006` | `#0006` |
 
 - Le bleu encre est réservé aux vacances.
 - Une couleur ne porte jamais seule une information : un écart garde son signe
@@ -109,6 +110,13 @@ Deux graisses : 400 et 600.
 Libellé au-dessus, en `--font-xs` et `--color-text-muted`. Fond
 `--color-surface`, bordure `--color-border-strong`.
 
+### Confirmation
+
+Avant une action qui efface une saisie : une fenêtre de l’application
+(`ConfirmDialog`), jamais `confirm()` du navigateur. Carte centrée, fond assombri
+(`--color-backdrop`), « Annuler » en secondaire puis l’action en bouton principal.
+Échap annule.
+
 ### Solde
 
 En haut de page, en `--font-xl`, graisse 600. Couleur selon le signe ; `0:00`
@@ -124,6 +132,9 @@ normal / vacances / mixte, puis les jours. Sous les jours : total et écart à 3
 Carte avec le nom du jour, les créneaux (matin, après-midi, suppléments) et le
 total à droite. Un jour de vacances a le fond `--color-holiday-bg` et un bord
 gauche de 3px en `--color-holiday`.
+
+Un jour modifié à la main montre un bouton discret « ↺ » (retour au template),
+avec une confirmation.
 
 ### Bandeau et écrans
 

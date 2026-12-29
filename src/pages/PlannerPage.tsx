@@ -31,7 +31,7 @@ export function PlannerPage({ fortnight, onFortnightChange }: Props) {
         <WeekSection key={monday} monday={monday} days={days} templates={templates} save={save} />
       ))}
 
-      <RangeForm templates={templates} save={save} />
+      <RangeForm days={days} templates={templates} save={save} />
     </>
   )
 }

@@ -4,15 +4,15 @@ export function toCsv(initial: number, days: Days): string {
   const rows = Object.keys(days)
     .sort()
     .map((date) => {
-      const { kind, am, pm, extra = [] } = days[date]
+      const { kind, am, pm, extra = [], updated } = days[date]
       return [date, kind, am.start, am.end, am.pause, pm.start, pm.end, pm.pause,
         extra.map((slot) => `${slot.start}-${slot.end}`).join(' '),
-        formatMinutes(dayMinutes(days[date]))]
+        formatMinutes(dayMinutes(days[date])), updated ? 'oui' : '']
     })
   return [
     ['solde initial', formatMinutes(initial)],
     ['date', 'type', 'matin début', 'matin fin', 'matin coupure',
-      'après-midi début', 'après-midi fin', 'après-midi coupure', 'suppléments', 'total'],
+      'après-midi début', 'après-midi fin', 'après-midi coupure', 'suppléments', 'total', 'modifié'],
     ...rows,
   ]
     .map((row) => row.join(';'))

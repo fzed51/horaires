@@ -1,9 +1,13 @@
+import { useState } from 'react'
 import { dayMinutes, formatMinutes, type Day, type Half } from '../tools/time.ts'
+import { ConfirmDialog } from './ConfirmDialog.tsx'
 
 type Props = {
   label: string
   day: Day
   onChange: (day: Day) => void
+  /** Fourni seulement pour un jour modifié à la main. */
+  onReset?: () => void
 }
 
 const fields = [
@@ -12,8 +16,9 @@ const fields = [
   ['pause', 'coupure'],
 ] as const
 
-export function DayRow({ label, day, onChange }: Props) {
+export function DayRow({ label, day, onChange, onReset }: Props) {
   const extra = day.extra ?? []
+  const [confirming, setConfirming] = useState(false)
 
   const slot = (title: string, value: Half, change: (next: Half) => void, remove?: () => void) => (
     <fieldset key={title}>
@@ -41,7 +46,19 @@ export function DayRow({ label, day, onChange }: Props) {
 
   return (
     <div className={`day ${day.kind}`}>
-      <strong className="day-title">{label}</strong>
+      <div className="day-title">
+        <strong>{label}</strong>
+        {/* Toujours présent, masqué sans onReset : sa place est réservée. */}
+        <button
+          type="button"
+          className={onReset ? 'quiet reset' : 'quiet reset hidden'}
+          aria-label={`Revenir au template : ${label}`}
+          title="Jour modifié : revenir au template"
+          onClick={() => setConfirming(true)}
+        >
+          ↺
+        </button>
+      </div>
       {slot('Matin', day.am, (am) => onChange({ ...day, am }))}
       {slot('Après-midi', day.pm, (pm) => onChange({ ...day, pm }))}
       {extra.map((value, index) =>
@@ -59,6 +76,17 @@ export function DayRow({ label, day, onChange }: Props) {
       >
         + créneau
       </button>
+      {confirming && onReset && (
+        <ConfirmDialog
+          message={`Revenir au template pour le ${label} ? La saisie de ce jour sera perdue.`}
+          confirmLabel="Revenir au template"
+          onConfirm={() => {
+            setConfirming(false)
+            onReset()
+          }}
+          onCancel={() => setConfirming(false)}
+        />
+      )}
       <output>{formatMinutes(dayMinutes(day))}</output>
     </div>
   )
