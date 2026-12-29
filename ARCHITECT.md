@@ -88,9 +88,13 @@ Ces règles protègent les données. Les casser fausse le solde ou efface une sa
   dans `defaults.ts`.
 - La configuration web dans `firebase.ts` n'est pas un secret. La protection
   repose sur les règles Firestore.
-- Les règles Firestore (accès au seul propriétaire) sont publiées dans Firebase
-  mais **ne sont pas dans ce dépôt**. Toute nouvelle collection doit être
-  vérifiée dans la console Firebase.
+- Les règles Firestore n'ouvrent que `users/{uid}` et ses sous-collections, au
+  seul propriétaire, avec une adresse autorisée et vérifiée.
+- [`firestore.rules`](firestore.rules) en est la copie, sans l'adresse. Rien ne la
+  publie : toute modification se fait dans la console Firebase **et** dans ce
+  fichier, dans la même tâche.
+- Une collection placée hors de `users/{uid}` est refusée tant que les règles
+  ne l'autorisent pas.
 
 ## Conventions
 
@@ -113,15 +117,16 @@ Ces règles protègent les données. Les casser fausse le solde ou efface une sa
 | `src/tools/` | `test/*.test.ts` | `node --test` |
 | écrans et composants | `test/ui/*.test.tsx` | Vitest et jsdom |
 
-`npm test` lance les deux. Les tests d'interface n'ouvrent jamais Firestore :
-ils remplacent `StoreProvider` ou passent les données en props.
+`npm test` lance les deux. Les tests n'ouvrent jamais Firestore : les
+écrans remplacent `StoreProvider` ou reçoivent les données en props.
 
 On écrit le test d'abord, on le voit échouer, puis on code.
 
 Avant de livrer : `npm run lint && npm test && npm run typecheck && npm run build`.
 
-`StoreContext.tsx` n'a pas de test. Les invariants 1 et 7 ne sont donc pas
-vérifiés automatiquement.
+`StoreContext.tsx` est testé dans `test/ui/store.test.tsx`, avec un faux module
+`firebase/firestore`. Ces tests couvrent les invariants 1 et 7. Les règles
+Firestore n'ont pas de test.
 
 ## Recettes
 

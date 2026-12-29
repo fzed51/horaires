@@ -40,6 +40,8 @@ tableur, sans reprise d'historique.
 - [x] Écran dédié aux templates (`#templates`)
 - [x] Écran dédié au solde initial et à l’export (`#solde`)
 - [x] Tests unitaires des calculs, de l’export et de l’interface (Vitest)
+- [x] Tests du store (lecture et écriture Firestore, avec un faux)
+- [x] Copie des règles Firestore dans le dépôt ([`firestore.rules`](../firestore.rules))
 
 ## À faire
 

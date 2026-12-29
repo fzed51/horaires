@@ -1,0 +1,16 @@
+// Copie des règles publiées dans la console Firebase (projet horaires-fzed51).
+// Rien ne la publie automatiquement : la console reste la référence en service.
+// Le dépôt est public : l'adresse autorisée est remplacée par EMAIL_AUTORISE.
+// Pour restaurer, remettre l'adresse avant de publier.
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.email == 'EMAIL_AUTORISE'
+        && request.auth.token.email_verified;
+    }
+  }
+}
