@@ -11,10 +11,12 @@ npm install
 npm run dev     # serveur local
 npm test        # node --test test/*.test.ts
 npm run lint    # oxlint
+npm run typecheck  # tsc -b, sources et tests
 npm run build   # tsc -b && vite build
 ```
 
-La CI (`.github/workflows/deploy.yml`) lance `lint`, `test` puis `build`.
+La CI (`.github/workflows/deploy.yml`) lance `lint`, `test`, `typecheck` puis `build`. Elle ne
+déploie que sur un tag de version.
 
 ## Architecture
 
@@ -29,8 +31,8 @@ La CI (`.github/workflows/deploy.yml`) lance `lint`, `test` puis `build`.
 
 - Le dépôt est public : aucune donnée personnelle (horaires, solde) ne doit y entrer.
   <!-- Les horaires réels restent dans Firestore. docs/TRACKING.md, 2026-12-29 -->
-- Chaque push sur `main` déploie en production.
-  <!-- Workflow deploy.yml sur GitHub Pages, sans branche dédiée. 2026-12-29 -->
+- Pousser un tag de version (`v1.2.3`) déploie en production. Un push sur `main` ne déploie pas.
+  <!-- Décision de l'utilisateur, workflow deploy.yml. 2026-12-29 -->
 
 ## Catégories à lire à la demande
 

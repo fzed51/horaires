@@ -1,0 +1,19 @@
+# Changelog
+
+Les changements notables de l'application sont listés ici.
+
+Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
+Numérotation [SemVer](https://semver.org/lang/fr/). Voir
+[`docs/VERSIONS.md`](docs/VERSIONS.md).
+
+## [Non publié]
+
+### Ajouté
+
+- Suivi du temps de travail par quinzaine, avec solde cumulé.
+- Templates « normal » et « vacances », par semaine ou par période.
+- Créneaux supplémentaires dans une journée.
+- Édition des templates et du solde initial, export CSV.
+- Connexion Google.
+- Ambiance « bureau feutré », thèmes clair et sombre.
+- Logo montre à gousset, favicon et icône d'écran d'accueil.

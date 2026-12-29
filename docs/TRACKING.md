@@ -14,7 +14,7 @@ tableur, sans reprise d'historique.
 | Technique | Vite, React, TypeScript |
 | Données | Firestore, offre Spark, région `europe-west9` (Paris) |
 | Connexion | Google uniquement |
-| Déploiement | GitHub Pages, par GitHub Actions (pas de branche dédiée) |
+| Déploiement | GitHub Pages, par GitHub Actions, sur un tag de version `v*` (pas de branche dédiée) |
 | Dépôt | `fzed51/horaires`, public |
 | Référence | 37 h par semaine |
 | Templates | « normal » et « vacances », choisis par semaine ou par période |
@@ -32,6 +32,7 @@ tableur, sans reprise d'historique.
 - [x] Édition des templates et du solde initial
 - [x] Export CSV
 - [x] Workflow de déploiement
+- [x] Versions SemVer, `CHANGELOG.md`, procédure de livraison ([`VERSIONS.md`](VERSIONS.md))
 - [x] `DESIGN.md`
 - [x] Identité visuelle : montre à gousset (logo, favicon, icônes)
 - [x] Design « bureau feutré » appliqué (chêne, vert, lampe le soir)
@@ -43,7 +44,8 @@ tableur, sans reprise d'historique.
 - [ ] Saisir le template « normal » dans l'application
 - [ ] Vérifier l'enregistrement d'un jour et d'un créneau supplémentaire
 - [ ] Créer le dépôt GitHub et faire le premier commit
-- [ ] Régler GitHub Pages sur « GitHub Actions » et pousser sur `main`
+- [ ] Régler GitHub Pages sur « GitHub Actions » et autoriser les tags `v*` sur l'environnement `github-pages`
+- [ ] Pousser `main`, puis un tag de version
 - [ ] Essayer l'application en ligne sur Mac et téléphone
 - [ ] Saisir le solde initial à la fin de 2026
 
