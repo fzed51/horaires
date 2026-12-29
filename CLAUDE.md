@@ -1,0 +1,46 @@
+# horaires
+
+Application web de suivi du temps de travail, par quinzaine. Elle remplace un
+tableur à partir du lundi 4 janvier 2027. Interface en français.
+Vite, React, TypeScript, Firestore, déploiement sur GitHub Pages.
+
+## Commandes
+
+```sh
+npm install
+npm run dev     # serveur local
+npm test        # node --test test/*.test.ts
+npm run lint    # oxlint
+npm run build   # tsc -b && vite build
+```
+
+La CI (`.github/workflows/deploy.yml`) lance `lint`, `test` puis `build`.
+
+## Architecture
+
+- `src/time.ts` : calculs purs (durées, dates, solde).
+- `src/store.ts` : lecture et écriture Firestore (`useStore`).
+- `src/firebase.ts` : configuration Firebase (auth Google, cache local).
+- `src/App.tsx` : connexion. `src/Planner.tsx` : quinzaine. `src/DayRow.tsx` : un jour.
+- `src/defaults.ts` : templates de départ. `src/export.ts` : export CSV.
+
+## Règles critiques
+
+- Le dépôt est public : aucune donnée personnelle (horaires, solde) ne doit y entrer.
+  <!-- Les horaires réels restent dans Firestore. docs/TRACKING.md, 2026-12-29 -->
+- Chaque push sur `main` déploie en production.
+  <!-- Workflow deploy.yml sur GitHub Pages, sans branche dédiée. 2026-12-29 -->
+
+## Catégories à lire à la demande
+
+- .claude/categories/git.md — identité, remote et compte `gh` ; à lire avant tout commit, push ou commande `gh`.
+- .claude/categories/suivi.md — tenue de `docs/TRACKING.md` ; à lire en fin de tâche ou pour savoir ce qui reste à faire.
+
+## Organisation des règles
+
+- Ce fichier ne contient que l'essentiel permanent, en moins de 200 lignes, sans détails découvrables dans le code.
+- Règle liée à un chemin : `.claude/rules/<nom>.md` avec un frontmatter `paths:` (globs entre guillemets).
+- Règle non liée à un chemin : `.claude/categories/<categorie>.md`, référencée ci-dessus en texte brut (sans `@`) avec une description qui dit quand la lire. Jamais dans `.claude/rules/` sans `paths:`.
+- Chaque règle porte, autant que possible, un commentaire `<!-- contexte, date -->` juste après elle.
+- Maintenance :
+  > Quand l'utilisateur corrige une approche, confirme un choix non évident ou prend une décision durable, propose en fin de tâche la règle à ajouter, avec son fichier cible et un commentaire `<!-- contexte, date -->`. Si une règle contredit le code ou une instruction récente, propose sa mise à jour ou sa suppression. N'écris et ne supprime qu'après accord.
