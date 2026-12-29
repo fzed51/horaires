@@ -8,6 +8,10 @@ Numérotation [SemVer](https://semver.org/lang/fr/). Voir
 
 ## [Non publié]
 
+## [1.1.1] - 2026-12-29
+
+Aucun changement visible dans l’application : ajout de tests de l’export et de l’interface.
+
 ## [1.1.0] - 2026-12-29
 
 ### Ajouté
