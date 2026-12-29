@@ -11,8 +11,10 @@ type Props = {
 
 export function TemplateEditor({ kind, week, onChange }: Props) {
   return (
-    <details>
-      <summary>Template {kind}</summary>
+    <section>
+      <div className="week-title">
+        <h2>Template {kind}</h2>
+      </div>
       {week.map((day, index) => (
         <DayRow
           key={dayNames[index]}
@@ -21,6 +23,6 @@ export function TemplateEditor({ kind, week, onChange }: Props) {
           onChange={(next) => onChange(week.with(index, next))}
         />
       ))}
-    </details>
+    </section>
   )
 }

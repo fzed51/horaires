@@ -8,6 +8,10 @@ Numérotation [SemVer](https://semver.org/lang/fr/). Voir
 
 ## [Non publié]
 
+### Modifié
+
+- Les templates « normal » et « vacances » ont leur propre écran, ouvert depuis le bandeau.
+
 ## [1.0.0] - 2026-12-29
 
 ### Ajouté

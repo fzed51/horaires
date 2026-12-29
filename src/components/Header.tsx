@@ -1,6 +1,6 @@
 import { useAuth } from '../context/authContext.ts'
 
-export function Header() {
+export function Header({ onTemplates }: { onTemplates: boolean }) {
   const { user, signOut } = useAuth()
 
   return (
@@ -9,7 +9,14 @@ export function Header() {
         <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" />
         Horaires
       </h1>
-      {user && <button onClick={signOut}>Se déconnecter</button>}
+      {user && (
+        <div className="actions">
+          <a className="button" href={onTemplates ? '#' : '#templates'}>
+            {onTemplates ? '← Quinzaine' : 'Templates'}
+          </a>
+          <button onClick={signOut}>Se déconnecter</button>
+        </div>
+      )}
     </header>
   )
 }

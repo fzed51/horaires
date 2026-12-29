@@ -1,15 +1,17 @@
-import { useState } from 'react'
 import { BalanceExport } from '../components/BalanceExport.tsx'
 import { FortnightNav } from '../components/FortnightNav.tsx'
 import { RangeForm } from '../components/RangeForm.tsx'
-import { TemplateEditor } from '../components/TemplateEditor.tsx'
 import { WeekSection } from '../components/WeekSection.tsx'
 import { useStoreContext } from '../context/storeContext.ts'
-import { addDays, balanceAt, deltaClass, formatDelta, fortnightOf } from '../tools/time.ts'
+import { addDays, balanceAt, deltaClass, formatDelta } from '../tools/time.ts'
 
-export function PlannerPage() {
+type Props = {
+  fortnight: string
+  onFortnightChange: (fortnight: string) => void
+}
+
+export function PlannerPage({ fortnight, onFortnightChange }: Props) {
   const { today, settings, days, error, save, saveSettings } = useStoreContext()
-  const [fortnight, setFortnight] = useState(() => fortnightOf(today))
 
   if (error) return <p role="alert">Erreur : {error}</p>
   if (!settings || !days) return <p>Chargement…</p>
@@ -19,7 +21,7 @@ export function PlannerPage() {
 
   return (
     <>
-      <FortnightNav fortnight={fortnight} today={today} onChange={setFortnight} />
+      <FortnightNav fortnight={fortnight} today={today} onChange={onFortnightChange} />
 
       <p className="balance">
         <span>Solde à la fin de la quinzaine</span>
@@ -31,17 +33,6 @@ export function PlannerPage() {
       ))}
 
       <RangeForm templates={templates} save={save} />
-
-      {(['normal', 'vacances'] as const).map((kind) => (
-        <TemplateEditor
-          key={kind}
-          kind={kind}
-          week={templates[kind]}
-          onChange={(week) =>
-            saveSettings({ ...settings, templates: { ...templates, [kind]: week } })
-          }
-        />
-      ))}
 
       <BalanceExport today={today} settings={settings} days={days} saveSettings={saveSettings} />
     </>

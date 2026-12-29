@@ -24,7 +24,8 @@ déploie que sur un tag de version.
   Google, cache local), `defaults.ts` (templates de départ), `export.ts` (export CSV).
 - `src/context/` : `AuthContext.tsx` (connexion), `StoreContext.tsx` (lecture et
   écriture Firestore). Les hooks sont dans `authContext.ts` et `storeContext.ts`.
-- `src/pages/` : `LoginPage.tsx`, `PlannerPage.tsx` (quinzaine).
+- `src/pages/` : `LoginPage.tsx`, `PlannerPage.tsx` (quinzaine),
+  `TemplatesPage.tsx` (templates).
 - `src/components/` : éléments d'écran (`WeekSection.tsx`, `DayRow.tsx`…).
 
 ## Règles critiques

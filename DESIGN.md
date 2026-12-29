@@ -125,6 +125,15 @@ Carte avec le nom du jour, les créneaux (matin, après-midi, suppléments) et l
 total à droite. Un jour de vacances a le fond `--color-holiday-bg` et un bord
 gauche de 3px en `--color-holiday`.
 
+### Bandeau et écrans
+
+Deux écrans : la quinzaine et les templates (adresse `#templates`). Dans le
+bandeau, à droite, un lien à l'apparence d'un bouton secondaire passe de l'un à
+l'autre (« Templates », « ← Quinzaine »), à côté de « Se déconnecter ».
+
+L'écran des templates montre « Template normal » puis « Template vacances »,
+chacun avec un titre comme celui d'une semaine et cinq cartes de jour.
+
 ## Mise en page adaptative
 
 Un seul point de rupture : **640px**.

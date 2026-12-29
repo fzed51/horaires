@@ -37,6 +37,7 @@ tableur, sans reprise d'historique.
 - [x] Identité visuelle : montre à gousset (logo, favicon, icônes)
 - [x] Design « bureau feutré » appliqué (chêne, vert, lampe le soir)
 - [x] `src/` rangé en `components/`, `pages/`, `context/`, `tools/`
+- [x] Écran dédié aux templates (`#templates`)
 
 ## À faire
 

@@ -131,7 +131,7 @@ h2 { font-size: var(--font-l); }
 h2 span { font-family: system-ui, sans-serif; font-size: var(--font-s); font-weight: 400;
   color: var(--color-text-muted); margin-left: var(--space-1); }
 
-button, input, select {
+button, input, select, a.button {
   font: inherit;
   color: var(--color-text);
   background: var(--color-surface);
@@ -141,6 +141,8 @@ button, input, select {
 }
 input { padding-inline: var(--space-2); font-variant-numeric: tabular-nums; }
 button, select, summary { cursor: pointer; }
+a.button { display: inline-flex; align-items: center; text-decoration: none; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 button.main { background: var(--color-primary); border-color: var(--color-primary);
   color: var(--color-on-primary); }
 button.quiet { background: none; border-color: transparent; color: var(--color-text-muted);
@@ -174,7 +176,6 @@ nav { justify-content: center; }
 .day-title { width: 8.25rem; font-weight: 600; }
 .day label input { width: 6rem; padding-inline: var(--space-1); }
 details { margin-top: var(--space-4); padding: var(--space-3) var(--space-4); }
-details .day { box-shadow: none; margin-top: var(--space-2); margin-bottom: 0; }
 
 fieldset { display: flex; gap: var(--space-1); min-width: 0; margin: 0; padding: 0; border: 0; }
 legend { padding: 0; font-size: var(--font-xs); font-weight: 600; color: var(--color-primary); }
@@ -188,7 +189,7 @@ output { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums
     --color-vignette: #0002;
     --color-vignette-edge: #0005;
   }
-  button, input, select, summary { min-height: 44px; }
+  button, input, select, summary, a.button { min-height: 44px; }
   summary { display: list-item; align-content: center; }
   .day-title { flex: 1; width: auto; }
   output { order: 1; }
