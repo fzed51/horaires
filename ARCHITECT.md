@@ -41,7 +41,7 @@ Règles qui en découlent :
   lit `useAuth`.
 - **`time.ts` reste pur**, sans React ni Firebase. Tout nouveau calcul y va, avec
   son test.
-- **Chaque contexte tient en deux fichiers** : `xxxContext.ts` (types et hook) et
+- **Chaque contexte tient en deux fichiers** : `xxx-context.ts` (types et hook) et
   `XxxContext.tsx` (provider). Les tests remplacent ainsi le provider sans
   toucher au hook.
 
@@ -53,7 +53,7 @@ users/{uid}/days/{date}      Day { am, pm, extra?, kind, updated? }
 ```
 
 Les types sont définis dans `src/tools/time.ts` (`Day`, `Half`, `Kind`,
-`Templates`) et `src/context/storeContext.ts` (`Settings`).
+`Templates`) et `src/context/store-context.ts` (`Settings`).
 
 - Une date est une chaîne `AAAA-MM-JJ`. Elle sert d'identifiant de document.
 - Une heure est une chaîne `HH:MM`, ou `''` si elle n'est pas saisie.
@@ -109,6 +109,27 @@ Ces règles protègent les données. Les casser fausse le solde ou efface une sa
 - **Langue** : interface et commentaires en français, identifiants en anglais.
 - **Erreurs** : les erreurs Firestore remontent dans `error`, et la page
   l'affiche avec `role="alert"`.
+
+## Nommage
+
+| Élément | Forme |
+|---|---|
+| Constante : `const` de module dont la valeur est écrite en dur | `NOM_DE_CONSTANTE` |
+| Variable, paramètre, fonction, méthode, propriété | `camelCase` |
+| Classe, type, composant, contexte React | `PascalCase` |
+| Fichier qui contient un composant ou une classe | `PascalCase` |
+| Autre fichier | `kebab-case` |
+
+La règle `naming/names` ([`lint/naming.js`](lint/naming.js)) le vérifie avec
+`npm run lint`. Ses cas sont dans `test/naming.test.ts`. Elle tolère :
+
+- les clés entre guillemets (`'Content-Type'`) ;
+- les noms lus dans un objet existant (déstructuration, raccourci `{ Name }`) ;
+- un composant ou une classe remplacé dans un faux module (`vi.mock`) ;
+- un test nommé comme le fichier qu'il teste.
+
+Les plugins JS d'`oxlint` sont en version alpha : à revérifier après une montée
+de version.
 
 ## Tests
 

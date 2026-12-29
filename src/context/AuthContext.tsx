@@ -1,7 +1,7 @@
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth'
 import { useEffect, useState, type ReactNode } from 'react'
 import { auth, googleProvider } from '../tools/firebase.ts'
-import { AuthContext } from './authContext.ts'
+import { AuthContext } from './auth-context.ts'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>()

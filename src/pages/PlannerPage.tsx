@@ -1,7 +1,7 @@
 import { FortnightNav } from '../components/FortnightNav.tsx'
 import { RangeForm } from '../components/RangeForm.tsx'
 import { WeekSection } from '../components/WeekSection.tsx'
-import { useStoreContext } from '../context/storeContext.ts'
+import { useStoreContext } from '../context/store-context.ts'
 import { addDays, balanceAt, deltaClass, formatDelta } from '../tools/time.ts'
 
 type Props = {

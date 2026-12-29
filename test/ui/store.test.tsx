@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
-import { useStoreContext } from '../../src/context/storeContext.ts'
+import { useStoreContext } from '../../src/context/store-context.ts'
 import { StoreProvider } from '../../src/context/StoreContext.tsx'
 import { defaultTemplates as t } from '../../src/tools/defaults.ts'
 import { addDays, workdays, type Days } from '../../src/tools/time.ts'

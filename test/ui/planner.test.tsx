@@ -6,13 +6,13 @@ import { WeekSection } from '../../src/components/WeekSection.tsx'
 import { defaultTemplates as t } from '../../src/tools/defaults.ts'
 import { START, workdays, type Days } from '../../src/tools/time.ts'
 
-const monday = '2027-01-04'
-const dates = workdays(monday, '2027-01-08')
+const MONDAY = '2027-01-04'
+const dates = workdays(MONDAY, '2027-01-08')
 const modified = { ...t.normal[1], pm: { start: '13:30', end: '18:30', pause: '' }, updated: true }
 
 const week = (days: Days = {}) => {
   const save = vi.fn()
-  render(<WeekSection monday={monday} days={days} templates={t} save={save} />)
+  render(<WeekSection monday={MONDAY} days={days} templates={t} save={save} />)
   return save
 }
 const kind = () => screen.getByRole<HTMLSelectElement>('combobox', { name: 'Type de la semaine 1' })
@@ -30,7 +30,7 @@ describe('semaine', () => {
   test('marque un jour saisi à la main', () => {
     const save = week()
     fireEvent.change(screen.getAllByLabelText('début')[0], { target: { value: '09:00' } })
-    expect(save).toHaveBeenCalledWith({ [monday]: { ...t.normal[0], am: { ...t.normal[0].am, start: '09:00' }, updated: true } })
+    expect(save).toHaveBeenCalledWith({ [MONDAY]: { ...t.normal[0], am: { ...t.normal[0].am, start: '09:00' }, updated: true } })
   })
 
   test('changer le type conserve les jours modifiés', () => {

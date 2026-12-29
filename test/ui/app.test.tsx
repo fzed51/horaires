@@ -3,8 +3,8 @@ import type { User } from 'firebase/auth'
 import type { ReactNode } from 'react'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 import App from '../../src/App.tsx'
-import { AuthContext, type Auth } from '../../src/context/authContext.ts'
-import type { Store } from '../../src/context/storeContext.ts'
+import { AuthContext, type Auth } from '../../src/context/auth-context.ts'
+import type { Store } from '../../src/context/store-context.ts'
 import { defaultTemplates as t } from '../../src/tools/defaults.ts'
 import * as csv from '../../src/tools/export.ts'
 
@@ -12,7 +12,7 @@ const state = vi.hoisted(() => ({ store: {} as Store }))
 
 // Le vrai StoreProvider ouvre Firestore : il est remplacé par un faux.
 vi.mock('../../src/context/StoreContext.tsx', async () => {
-  const { StoreContext } = await import('../../src/context/storeContext.ts')
+  const { StoreContext } = await import('../../src/context/store-context.ts')
   return {
     StoreProvider: ({ children }: { children: ReactNode }) => (
       <StoreContext value={state.store}>{children}</StoreContext>

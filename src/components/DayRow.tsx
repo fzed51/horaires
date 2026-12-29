@@ -10,7 +10,7 @@ type Props = {
   onReset?: () => void
 }
 
-const fields = [
+const FIELDS = [
   ['start', 'début'],
   ['end', 'fin'],
   ['pause', 'coupure'],
@@ -23,7 +23,7 @@ export function DayRow({ label, day, onChange, onReset }: Props) {
   const slot = (title: string, value: Half, change: (next: Half) => void, remove?: () => void) => (
     <fieldset key={title}>
       <legend>{title}</legend>
-      {fields.map(([field, name]) => (
+      {FIELDS.map(([field, name]) => (
         <label key={field}>
           {name}
           <input

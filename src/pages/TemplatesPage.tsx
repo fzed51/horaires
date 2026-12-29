@@ -1,5 +1,5 @@
 import { TemplateEditor } from '../components/TemplateEditor.tsx'
-import { useStoreContext } from '../context/storeContext.ts'
+import { useStoreContext } from '../context/store-context.ts'
 
 export function TemplatesPage() {
   const { settings, error, saveSettings } = useStoreContext()

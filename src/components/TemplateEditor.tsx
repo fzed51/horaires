@@ -1,7 +1,7 @@
 import { dayMinutes, formatMinutes, type Day, type Kind } from '../tools/time.ts'
 import { DayRow } from './DayRow.tsx'
 
-const dayNames = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi']
+const DAY_NAMES = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi']
 
 type Props = {
   kind: Kind
@@ -17,8 +17,8 @@ export function TemplateEditor({ kind, week, onChange }: Props) {
       </div>
       {week.map((day, index) => (
         <DayRow
-          key={dayNames[index]}
-          label={dayNames[index]}
+          key={DAY_NAMES[index]}
+          label={DAY_NAMES[index]}
           day={day}
           onChange={(next) => onChange(week.with(index, next))}
         />

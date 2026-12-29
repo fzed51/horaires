@@ -1,4 +1,4 @@
-import { useAuth } from '../context/authContext.ts'
+import { useAuth } from '../context/auth-context.ts'
 
 export type Screen = '' | '#templates' | '#solde'
 

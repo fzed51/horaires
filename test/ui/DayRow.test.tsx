@@ -4,9 +4,9 @@ import { DayRow } from '../../src/components/DayRow.tsx'
 import { defaultTemplates as t } from '../../src/tools/defaults.ts'
 
 const day = t.normal[0]
-const extra = { start: '20:00', end: '21:00', pause: '' }
-const resetName = 'Revenir au template : lundi'
-const reset = () => screen.getByRole('button', { name: resetName })
+const EXTRA = { start: '20:00', end: '21:00', pause: '' }
+const RESET_NAME = 'Revenir au template : lundi'
+const reset = () => screen.getByRole('button', { name: RESET_NAME })
 
 describe('saisie d’un jour', () => {
   test('affiche le nom et le total', () => {
@@ -28,7 +28,7 @@ describe('saisie d’un jour', () => {
     fireEvent.click(screen.getByRole('button', { name: '+ créneau' }))
     expect(onChange).toHaveBeenLastCalledWith({ ...day, extra: [{ start: '', end: '', pause: '' }] })
 
-    rerender(<DayRow label="lundi" day={{ ...day, extra: [extra] }} onChange={onChange} />)
+    rerender(<DayRow label="lundi" day={{ ...day, extra: [EXTRA] }} onChange={onChange} />)
     fireEvent.click(screen.getByRole('button', { name: 'Supprimer : Supplément du lundi' }))
     expect(onChange).toHaveBeenLastCalledWith({ ...day, extra: [] })
   })

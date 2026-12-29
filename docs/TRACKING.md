@@ -17,6 +17,7 @@ tableur, sans reprise d'historique.
 | Déploiement | GitHub Pages, par GitHub Actions, sur un tag de version `v*` (pas de branche dédiée) |
 | Dépôt | `fzed51/horaires`, public |
 | Référence | 37 h par semaine |
+| Nommage | vérifié par `npm run lint`, voir [`ARCHITECT.md`](../ARCHITECT.md) |
 | Templates | « normal » et « vacances », choisis par semaine ou par période |
 | Apparence | « bureau feutré », logo montre à gousset : voir [`DESIGN.md`](../DESIGN.md) |
 
@@ -32,6 +33,7 @@ tableur, sans reprise d'historique.
 - [x] Édition des templates et du solde initial
 - [x] Export CSV
 - [x] Workflow de déploiement
+- [x] Règle de nommage du code et des fichiers
 - [x] Versions SemVer, `CHANGELOG.md`, procédure de livraison ([`VERSIONS.md`](VERSIONS.md))
 - [x] `DESIGN.md`
 - [x] Identité visuelle : montre à gousset (logo, favicon, icônes)

@@ -1,4 +1,4 @@
-import { useAuth } from '../context/authContext.ts'
+import { useAuth } from '../context/auth-context.ts'
 
 export function LoginPage() {
   const { user, error, signIn } = useAuth()

@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { defaultTemplates } from '../tools/defaults.ts'
 import { db } from '../tools/firebase.ts'
 import { addDays, fortnightOf, START, weekday, workdays, type Days } from '../tools/time.ts'
-import { StoreContext, type Settings } from './storeContext.ts'
+import { StoreContext, type Settings } from './store-context.ts'
 
 function useStore(uid: string, today: string) {
   const [settings, setSettings] = useState<Settings>()
