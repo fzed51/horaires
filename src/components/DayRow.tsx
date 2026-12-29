@@ -23,6 +23,9 @@ export function DayRow({ label, day, onChange }: Props) {
           {name}
           <input
             type="time"
+            // min ancre le pas sur 00:00 ; sans lui, il partirait de la valeur saisie.
+            min="00:00"
+            step={5 * 60}
             value={value[field]}
             onChange={(e) => change({ ...value, [field]: e.target.value })}
           />
