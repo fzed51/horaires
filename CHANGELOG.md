@@ -8,6 +8,8 @@ Numérotation [SemVer](https://semver.org/lang/fr/). Voir
 
 ## [Non publié]
 
+## [1.0.0] - 2026-12-29
+
 ### Ajouté
 
 - Suivi du temps de travail par quinzaine, avec solde cumulé.
