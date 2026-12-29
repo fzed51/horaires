@@ -1,0 +1,160 @@
+# Architecture
+
+Ce document dit comment le code est organisé et ce qu'il faut préserver quand on
+le modifie. Il ne remplace pas les documents suivants :
+
+| Sujet | Document |
+|---|---|
+| Apparence, composants visuels, accessibilité | [`DESIGN.md`](DESIGN.md) |
+| Versions, changelog, livraison | [`docs/VERSIONS.md`](docs/VERSIONS.md) |
+| Décisions et reste à faire | [`docs/TRACKING.md`](docs/TRACKING.md) |
+
+## Vue d'ensemble
+
+Application d'une seule page, sans serveur : React parle directement à Firebase
+(connexion Google et Firestore). Le site est statique, servi par GitHub Pages
+sous `/horaires/`.
+
+```
+main.tsx → AuthProvider → App ─┬─ Header
+                               ├─ LoginPage                    (déconnecté)
+                               └─ StoreProvider → Screens ─┬─ PlannerPage
+                                                           ├─ TemplatesPage
+                                                           └─ BalancePage
+```
+
+## Couches
+
+| Dossier | Contient | Peut importer | Ne doit pas |
+|---|---|---|---|
+| `src/tools/` | calculs, export, configuration Firebase | `tools/`, `firebase` (dans `firebase.ts` seulement) | importer React |
+| `src/context/` | connexion, lecture et écriture des données | `tools/` | contenir de l'affichage |
+| `src/pages/` | un fichier par écran | `context/`, `components/`, `tools/` | appeler Firebase |
+| `src/components/` | éléments d'écran | `components/`, `tools/` | appeler Firebase |
+
+Règles qui en découlent :
+
+- **Firestore n'est appelé que dans `StoreContext.tsx`.** L'authentification
+  n'est appelée que dans `AuthContext.tsx`. `firebase.ts` les initialise.
+- **Les composants reçoivent leurs données en props** (`days`, `templates`,
+  `save`). Ce sont les pages qui lisent le contexte. Seule exception : `Header`
+  lit `useAuth`.
+- **`time.ts` reste pur**, sans React ni Firebase. Tout nouveau calcul y va, avec
+  son test.
+- **Chaque contexte tient en deux fichiers** : `xxxContext.ts` (types et hook) et
+  `XxxContext.tsx` (provider). Les tests remplacent ainsi le provider sans
+  toucher au hook.
+
+## Modèle de données
+
+```
+users/{uid}                  Settings { initialBalance, templates }
+users/{uid}/days/{date}      Day { am, pm, extra?, kind, updated? }
+```
+
+Les types sont définis dans `src/tools/time.ts` (`Day`, `Half`, `Kind`,
+`Templates`) et `src/context/storeContext.ts` (`Settings`).
+
+- Une date est une chaîne `AAAA-MM-JJ`. Elle sert d'identifiant de document.
+- Une heure est une chaîne `HH:MM`, ou `''` si elle n'est pas saisie.
+- Une durée ou un solde est un nombre entier de **minutes**. Le format `h:mm`
+  n'apparaît qu'à l'affichage, à la saisie et dans l'export.
+- Un template est un tableau de cinq `Day`, du lundi (0) au vendredi (4).
+- `updated: true` marque un jour modifié à la main. Un template n'en porte jamais.
+
+## Invariants
+
+Ces règles protègent les données. Les casser fausse le solde ou efface une saisie.
+
+1. **Figer après lecture du serveur seulement.** `StoreProvider` écrit les jours
+   manquants jusqu'à la fin de la quinzaine en cours, et seulement quand
+   `synced` est vrai. Depuis le seul cache, on écraserait des saisies.
+2. **Le passé ne change pas.** Modifier un template ne touche ni les jours passés
+   ni ceux de la quinzaine en cours, car ils sont déjà écrits.
+3. **Un jour `updated` n'est pas remplacé** par `applyTemplate`. Seul le bouton
+   « ↺ » le fait, après confirmation.
+4. **Un jour absent se lit avec `dayAt`**, qui renvoie le template `normal`.
+   Ne pas lire `days[date]` directement pour un calcul.
+5. **Le solde part de `START`** (2027-01-04) et retire `WEEK_TARGET` (37 h) par
+   semaine. Il n'est jamais enregistré : `balanceAt` le recalcule.
+6. **Les dates se calculent en UTC**, avec `addDays`. Seul `today` est pris à
+   l'heure locale, dans `StoreProvider`.
+7. **Les écritures groupées sont découpées en lots de 400 documents.** Toute
+   nouvelle écriture en masse fait de même.
+
+## Sécurité et confidentialité
+
+- Le dépôt est public : aucun horaire ni solde réel, y compris dans les tests et
+  dans `defaults.ts`.
+- La configuration web dans `firebase.ts` n'est pas un secret. La protection
+  repose sur les règles Firestore.
+- Les règles Firestore (accès au seul propriétaire) sont publiées dans Firebase
+  mais **ne sont pas dans ce dépôt**. Toute nouvelle collection doit être
+  vérifiée dans la console Firebase.
+
+## Conventions
+
+- **État** : `useState` et contextes React. Pas de bibliothèque d'état.
+- **Navigation** : le hash de l'adresse, sans routeur.
+- **Styles** : un seul fichier, `src/index.css`, avec ses variables CSS.
+- **Dépendances** : à l'exécution, seulement `react`, `react-dom` et `firebase`.
+  En ajouter une doit être justifié.
+- **Imports** : avec l'extension (`.ts`, `.tsx`), et `type` pour les types.
+- **TypeScript** : pas d'`enum` ni de syntaxe non effaçable
+  (`erasableSyntaxOnly`). `node --test` exécute les fichiers `.ts` directement.
+- **Langue** : interface et commentaires en français, identifiants en anglais.
+- **Erreurs** : les erreurs Firestore remontent dans `error`, et la page
+  l'affiche avec `role="alert"`.
+
+## Tests
+
+| Quoi | Où | Outil |
+|---|---|---|
+| `src/tools/` | `test/*.test.ts` | `node --test` |
+| écrans et composants | `test/ui/*.test.tsx` | Vitest et jsdom |
+
+`npm test` lance les deux. Les tests d'interface n'ouvrent jamais Firestore :
+ils remplacent `StoreProvider` ou passent les données en props.
+
+On écrit le test d'abord, on le voit échouer, puis on code.
+
+Avant de livrer : `npm run lint && npm test && npm run typecheck && npm run build`.
+
+`StoreContext.tsx` n'a pas de test. Les invariants 1 et 7 ne sont donc pas
+vérifiés automatiquement.
+
+## Recettes
+
+### Ajouter un écran
+
+1. Créer `src/pages/XxxPage.tsx`. Gérer `error` puis le chargement, comme les
+   autres pages.
+2. Ajouter le hash au type `Screen` (`Header.tsx`) et à sa lecture (`App.tsx`).
+3. Ajouter le lien dans `Header.tsx`.
+4. Décrire l'écran dans `DESIGN.md`.
+
+### Ajouter un champ à un jour
+
+1. Le déclarer **optionnel** dans `Day` : les documents déjà enregistrés ne
+   l'ont pas, et il n'y a pas de migration.
+2. L'ajouter à l'export (`export.ts`). C'est la seule copie des données.
+3. Si le champ compte dans les durées, adapter `dayMinutes`.
+4. Si le format devient incompatible, c'est une version majeure.
+
+### Ajouter un type de template
+
+`Kind` est répété à plusieurs endroits. Il faut tous les reprendre :
+
+- `time.ts` : le type `Kind` ;
+- `defaults.ts` : les valeurs de départ ;
+- `TemplatesPage.tsx` : la liste des types ;
+- `WeekSection.tsx` et `RangeForm.tsx` : les options des listes ;
+- `index.css` et `DESIGN.md` : le repère visuel.
+
+Les comptes existants n'ont pas ce template dans `users/{uid}`. Il faut prévoir
+son ajout à la lecture.
+
+## Tenir ce document à jour
+
+Le modifier dans le même commit que tout changement de couche, de modèle de
+données, d'invariant ou de dépendance.

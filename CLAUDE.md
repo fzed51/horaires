@@ -9,7 +9,7 @@ Vite, React, TypeScript, Firestore, déploiement sur GitHub Pages.
 ```sh
 npm install
 npm run dev     # serveur local
-npm test        # node --test test/*.test.ts
+npm test        # node --test test/*.test.ts && vitest run
 npm run lint    # oxlint
 npm run typecheck  # tsc -b, sources et tests
 npm run build   # tsc -b && vite build
@@ -25,7 +25,7 @@ déploie que sur un tag de version.
 - `src/context/` : `AuthContext.tsx` (connexion), `StoreContext.tsx` (lecture et
   écriture Firestore). Les hooks sont dans `authContext.ts` et `storeContext.ts`.
 - `src/pages/` : `LoginPage.tsx`, `PlannerPage.tsx` (quinzaine),
-  `TemplatesPage.tsx` (templates).
+  `TemplatesPage.tsx` (templates), `BalancePage.tsx` (solde initial et export).
 - `src/components/` : éléments d'écran (`WeekSection.tsx`, `DayRow.tsx`…).
 
 ## Règles critiques
@@ -34,6 +34,8 @@ déploie que sur un tag de version.
   <!-- Les horaires réels restent dans Firestore. docs/TRACKING.md, 2026-12-29 -->
 - Pousser un tag de version (`v1.2.3`) déploie en production. Un push sur `main` ne déploie pas.
   <!-- Décision de l'utilisateur, workflow deploy.yml. 2026-12-29 -->
+- Lire `ARCHITECT.md` avant de modifier la structure ou les données, et le mettre à jour dans le même commit.
+  <!-- Demande de l'utilisateur : garder la cohérence dans le temps. 2026-12-29 -->
 
 ## Catégories à lire à la demande
 
