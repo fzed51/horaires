@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { defaultTemplates as t } from '../src/defaults.ts'
+import { defaultTemplates as t } from '../src/tools/defaults.ts'
 import {
   balanceAt, dayMinutes, formatMinutes, fortnightOf, halfMinutes, isoWeek, toMinutes, weekMinutes, workdays,
-} from '../src/time.ts'
+} from '../src/tools/time.ts'
 
 test('durées signées', () => {
   assert.equal(toMinutes('51:10'), 3070)

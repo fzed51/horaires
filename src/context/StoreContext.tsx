@@ -1,12 +1,11 @@
 import { collection, doc, onSnapshot, setDoc, writeBatch } from 'firebase/firestore'
-import { useEffect, useState } from 'react'
-import { defaultTemplates } from './defaults.ts'
-import { db } from './firebase.ts'
-import { addDays, fortnightOf, START, weekday, workdays, type Days, type Templates } from './time.ts'
+import { useEffect, useState, type ReactNode } from 'react'
+import { defaultTemplates } from '../tools/defaults.ts'
+import { db } from '../tools/firebase.ts'
+import { addDays, fortnightOf, START, weekday, workdays, type Days } from '../tools/time.ts'
+import { StoreContext, type Settings } from './storeContext.ts'
 
-export type Settings = { initialBalance: number; templates: Templates }
-
-export function useStore(uid: string, today: string) {
+function useStore(uid: string, today: string) {
   const [settings, setSettings] = useState<Settings>()
   const [days, setDays] = useState<Days>()
   // Vrai quand les jours viennent du serveur, et pas seulement du cache local.
@@ -64,4 +63,10 @@ export function useStore(uid: string, today: string) {
   }
 
   return { settings, days, error, save, saveSettings }
+}
+
+export function StoreProvider({ uid, children }: { uid: string; children: ReactNode }) {
+  const [today] = useState(() => new Date().toLocaleDateString('sv-SE')) // AAAA-MM-JJ local
+  const store = useStore(uid, today)
+  return <StoreContext value={{ today, ...store }}>{children}</StoreContext>
 }

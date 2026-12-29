@@ -18,11 +18,12 @@ La CI (`.github/workflows/deploy.yml`) lance `lint`, `test` puis `build`.
 
 ## Architecture
 
-- `src/time.ts` : calculs purs (durées, dates, solde).
-- `src/store.ts` : lecture et écriture Firestore (`useStore`).
-- `src/firebase.ts` : configuration Firebase (auth Google, cache local).
-- `src/App.tsx` : connexion. `src/Planner.tsx` : quinzaine. `src/DayRow.tsx` : un jour.
-- `src/defaults.ts` : templates de départ. `src/export.ts` : export CSV.
+- `src/tools/` : sans React. `time.ts` (calculs purs), `firebase.ts` (configuration, auth
+  Google, cache local), `defaults.ts` (templates de départ), `export.ts` (export CSV).
+- `src/context/` : `AuthContext.tsx` (connexion), `StoreContext.tsx` (lecture et
+  écriture Firestore). Les hooks sont dans `authContext.ts` et `storeContext.ts`.
+- `src/pages/` : `LoginPage.tsx`, `PlannerPage.tsx` (quinzaine).
+- `src/components/` : éléments d'écran (`WeekSection.tsx`, `DayRow.tsx`…).
 
 ## Règles critiques
 

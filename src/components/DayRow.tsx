@@ -1,4 +1,4 @@
-import { dayMinutes, formatMinutes, type Day, type Half } from './time.ts'
+import { dayMinutes, formatMinutes, type Day, type Half } from '../tools/time.ts'
 
 type Props = {
   label: string

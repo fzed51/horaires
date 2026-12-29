@@ -33,6 +33,7 @@ tableur, sans reprise d'historique.
 - [x] Export CSV
 - [x] Workflow de déploiement
 - [x] `DESIGN.md`
+- [x] `src/` rangé en `components/`, `pages/`, `context/`, `tools/`
 
 ## À faire
 

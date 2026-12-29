@@ -91,3 +91,9 @@ export function balanceAt(
   }
   return balance
 }
+
+/** « lundi 4 janv. » */
+export const dateLabel = (date: string) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString('fr-FR', {
+    weekday: 'long', day: 'numeric', month: 'short', timeZone: 'UTC',
+  })
