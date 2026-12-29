@@ -1,0 +1,57 @@
+
+Dernière mise à jour : 2026-12-29
+
+## But
+
+Remplacer le tableur de suivi du temps de travail par une application web,
+utilisée à partir du **lundi 4 janvier 2027**. L'année 2026 se termine dans le
+tableur, sans reprise d'historique.
+
+## Décisions
+
+| Sujet | Choix |
+|---|---|
+| Technique | Vite, React, TypeScript |
+| Données | Firestore, offre Spark, région `europe-west9` (Paris) |
+| Connexion | Google uniquement |
+| Déploiement | GitHub Pages, par GitHub Actions (pas de branche dédiée) |
+| Dépôt | `fzed51/horaires`, public |
+| Référence | 37 h par semaine |
+| Templates | « normal » et « vacances », choisis par semaine ou par période |
+| Apparence | voir [`DESIGN.md`](../DESIGN.md) |
+
+## Fait
+
+- [x] Projet créé, identité git et remote personnels
+- [x] Projet Firebase `horaires-fzed51`, application web `horaires-web`
+- [x] Connexion Google activée, domaine `fzed51.github.io` autorisé
+- [x] Règles Firestore publiées (accès au seul propriétaire)
+- [x] Quinzaine, solde cumulé, saisie des jours
+- [x] Choix du template par semaine et par période
+- [x] Créneaux supplémentaires dans une journée
+- [x] Édition des templates et du solde initial
+- [x] Export CSV
+- [x] Workflow de déploiement
+- [x] `DESIGN.md`
+
+## À faire
+
+- [ ] Relire `DESIGN.md`
+- [ ] Appliquer le design system à l'application
+- [ ] Saisir le template « normal » dans l'application
+- [ ] Vérifier l'enregistrement d'un jour et d'un créneau supplémentaire
+- [ ] Créer le dépôt GitHub et faire le premier commit
+- [ ] Régler GitHub Pages sur « GitHub Actions » et pousser sur `main`
+- [ ] Essayer l'application en ligne sur Mac et téléphone
+- [ ] Saisir le solde initial à la fin de 2026
+
+## À savoir
+
+- Les jours sont figés jusqu'à la fin de la quinzaine en cours : modifier un
+  template ne change pas le passé.
+- Appliquer un template à une semaine ou à une période remplace les saisies
+  manuelles et les créneaux supplémentaires.
+- L'offre Spark ne sauvegarde pas la base : l'export CSV sert de copie. Il n'y a
+  pas d'import.
+- Aucune donnée personnelle (horaires, solde) ne doit entrer dans le dépôt.
+- Le build signale un fichier JavaScript de plus de 500 ko.
