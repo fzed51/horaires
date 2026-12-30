@@ -9,6 +9,14 @@ npm install
 npm run dev
 ```
 
+Pour travailler sur de fausses données, avec Docker :
+
+```sh
+npm run emu          # émulateurs Auth et Firestore (interface : http://127.0.0.1:4000)
+npm run dev:emu      # application sur http://localhost:5174/horaires/, connexion dev@example.com
+npm run test:rules   # tests des règles Firestore (l'émulateur doit tourner)
+```
+
 L'apparence et le logo sont décrits dans [`DESIGN.md`](DESIGN.md).
 
 ## Déploiement

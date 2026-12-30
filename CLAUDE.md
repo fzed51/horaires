@@ -13,6 +13,9 @@ npm test        # node --test test/*.test.ts && vitest run
 npm run lint    # oxlint
 npm run typecheck  # tsc -b, sources et tests
 npm run build   # tsc -b && vite build
+npm run emu        # émulateurs Firebase dans Docker (Auth, Firestore)
+npm run dev:emu    # serveur local sur l'émulateur, port 5174
+npm run test:rules # tests des règles Firestore, l'émulateur doit tourner
 ```
 
 La CI (`.github/workflows/deploy.yml`) lance `lint`, `test`, `typecheck` puis `build`. Elle ne

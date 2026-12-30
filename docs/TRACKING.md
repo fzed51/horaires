@@ -1,5 +1,5 @@
 
-Dernière mise à jour : 2026-12-29
+Dernière mise à jour : 2026-12-30
 
 ## But
 
@@ -17,6 +17,7 @@ tableur, sans reprise d'historique.
 | Déploiement | GitHub Pages, par GitHub Actions, sur un tag de version `v*` (pas de branche dédiée) |
 | Dépôt | `fzed51/horaires`, public |
 | Référence | 37 h par semaine |
+| Émulateur | Docker, en local seulement : tests des règles hors de la CI, `npm test` sans Docker |
 | Nommage | vérifié par `npm run lint`, voir [`ARCHITECT.md`](../ARCHITECT.md) |
 | Templates | « normal » et « vacances », choisis par semaine ou par période |
 | Apparence | « bureau feutré », logo montre à gousset : voir [`DESIGN.md`](../DESIGN.md) |
@@ -44,6 +45,7 @@ tableur, sans reprise d'historique.
 - [x] Tests unitaires des calculs, de l’export et de l’interface (Vitest)
 - [x] Tests du store (lecture et écriture Firestore, avec un faux)
 - [x] Copie des règles Firestore dans le dépôt ([`firestore.rules`](../firestore.rules))
+- [x] Émulateur Firebase dans Docker (`npm run emu`), tests des règles (`npm run test:rules`) et mode `npm run dev:emu` (2026-12-30)
 
 ## À faire
 

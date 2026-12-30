@@ -9,7 +9,10 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "node --test test/*.test.ts && vitest run",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "dev:emu": "vite --mode emulator --port 5174",
+    "emu": "docker compose up --build",
+    "test:rules": "node --test test/rules/*.test.ts"
   },
   "dependencies": {
     "firebase": "^13.5.1",
@@ -17,6 +20,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.12",

@@ -1,0 +1,16 @@
+# Émulateurs Firebase (Auth + Firestore) pour le développement local.
+services:
+  firebase:
+    build: docker/firebase
+    ports:
+      - "127.0.0.1:4000:4000"
+      - "127.0.0.1:4400:4400"
+      - "127.0.0.1:4500:4500"
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:9099:9099"
+    volumes:
+      - ./firestore.rules:/rules/firestore.rules:ro
+      - firebase-data:/data
+
+volumes:
+  firebase-data:

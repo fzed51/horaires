@@ -102,7 +102,8 @@ Ces règles protègent les données. Les casser fausse le solde ou efface une sa
 - **Navigation** : le hash de l'adresse, sans routeur.
 - **Styles** : un seul fichier, `src/index.css`, avec ses variables CSS.
 - **Dépendances** : à l'exécution, seulement `react`, `react-dom` et `firebase`.
-  En ajouter une doit être justifié.
+  En ajouter une doit être justifié. En développement, `@firebase/rules-unit-testing`
+  sert aux tests des règles.
 - **Imports** : avec l'extension (`.ts`, `.tsx`), et `type` pour les types.
 - **TypeScript** : pas d'`enum` ni de syntaxe non effaçable
   (`erasableSyntaxOnly`). `node --test` exécute les fichiers `.ts` directement.
@@ -137,8 +138,9 @@ de version.
 |---|---|---|
 | `src/tools/` | `test/*.test.ts` | `node --test` |
 | écrans et composants | `test/ui/*.test.tsx` | Vitest et jsdom |
+| règles Firestore | `test/rules/*.test.ts` | `node --test`, émulateur Docker |
 
-`npm test` lance les deux. Les tests n'ouvrent jamais Firestore : les
+`npm test` lance les deux premiers. Les tests n'ouvrent jamais Firestore : les
 écrans remplacent `StoreProvider` ou reçoivent les données en props.
 
 On écrit le test d'abord, on le voit échouer, puis on code.
@@ -146,8 +148,23 @@ On écrit le test d'abord, on le voit échouer, puis on code.
 Avant de livrer : `npm run lint && npm test && npm run typecheck && npm run build`.
 
 `StoreContext.tsx` est testé dans `test/ui/store.test.tsx`, avec un faux module
-`firebase/firestore`. Ces tests couvrent les invariants 1 et 7. Les règles
-Firestore n'ont pas de test.
+`firebase/firestore`. Ces tests couvrent les invariants 1 et 7.
+
+Les règles Firestore se testent en local seulement (pas dans la CI), sur
+l'émulateur Firebase : `npm run emu` le lance dans Docker, puis
+`npm run test:rules`. Les tests lisent `firestore.rules` et remplacent
+`EMAIL_AUTORISE` par `dev@example.com`.
+
+## Émulateur Firebase
+
+`compose.yaml` et `docker/firebase/` lancent Auth (9099) et Firestore (8080),
+avec l'interface sur le port 4000. Le projet `demo-horaires` n'existe pas :
+aucun service réel n'est contacté. Les données persistent dans un volume Docker.
+
+`npm run dev:emu` lance Vite en mode `emulator` sur le port 5174. Dans ce mode,
+`firebase.ts` vise l'émulateur et garde le cache Firestore en mémoire. Le port
+différent sépare la session et le cache de `npm run dev`. Se connecter avec
+`dev@example.com`.
 
 ## Recettes
 
