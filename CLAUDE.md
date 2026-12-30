@@ -23,7 +23,7 @@ déploie que sur un tag de version.
 - `src/tools/` : sans React. `time.ts` (calculs purs), `firebase.ts` (configuration, auth
   Google, cache local), `defaults.ts` (templates de départ), `export.ts` (export CSV).
 - `src/context/` : `AuthContext.tsx` (connexion), `StoreContext.tsx` (lecture et
-  écriture Firestore). Les hooks sont dans `authContext.ts` et `storeContext.ts`.
+  écriture Firestore). Les hooks sont dans `auth-context.ts` et `store-context.ts`.
 - `src/pages/` : `LoginPage.tsx`, `PlannerPage.tsx` (quinzaine),
   `TemplatesPage.tsx` (templates), `BalancePage.tsx` (solde initial et export).
 - `src/components/` : éléments d'écran (`WeekSection.tsx`, `DayRow.tsx`…).

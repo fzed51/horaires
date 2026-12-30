@@ -1,7 +1,7 @@
 ---
 paths:
   - "src/context/StoreContext.tsx"
-  - "src/context/storeContext.ts"
+  - "src/context/store-context.ts"
   - "src/tools/firebase.ts"
   - "src/tools/defaults.ts"
   - "src/tools/export.ts"
