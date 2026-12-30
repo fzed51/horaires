@@ -163,8 +163,10 @@ aucun service réel n'est contacté. Les données persistent dans un volume Dock
 
 `npm run dev:emu` lance Vite en mode `emulator` sur le port 5174. Dans ce mode,
 `firebase.ts` vise l'émulateur et garde le cache Firestore en mémoire. Le port
-différent sépare la session et le cache de `npm run dev`. Se connecter avec
-`dev@example.com`.
+différent sépare la session et le cache de `npm run dev`. Le bouton « Se connecter avec
+Google » n'ouvre pas de popup dans ce mode : `AuthContext.tsx` connecte `dev@example.com`
+avec un faux jeton (`signInWithCredential`). Le popup de l'émulateur échouait avec « No matching
+frame ».
 
 ## Recettes
 
