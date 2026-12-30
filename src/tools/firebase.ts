@@ -8,7 +8,7 @@ import {
 } from 'firebase/firestore'
 
 // `vite --mode emulator` (npm run dev:emu) vise les émulateurs Docker (npm run emu).
-export const EMULATOR = import.meta.env.MODE === 'emulator'
+const EMULATOR = import.meta.env.MODE === 'emulator'
 
 // Configuration web Firebase : elle identifie le projet et n'est pas secrète.
 // La protection des données repose sur les règles de sécurité Firestore.
